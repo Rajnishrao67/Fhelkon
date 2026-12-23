@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { products, siteConfig } from "@/data/site";
+import { products, totalListedVariants } from "@/data/site";
 import { ProductCatalog } from "@/components/ProductCatalog";
 import { InfoIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Browse Fhelkon e-commerce packaging poly bags with size and POD filters.",
+    "Browse Fhelkon printed POD poly bags, waterproof plain courier mailers, and transparent BOPP bags with size and POD filters.",
 };
 
 function CatalogFallback() {
@@ -30,20 +30,19 @@ export default function ProductsPage() {
           Packaging Poly Bags
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-600">
-          Filter our e-commerce packaging bags by POD jacket option or bag size
-          in inches. All items are supplied with a sample minimum order of{" "}
-          {siteConfig.minimumOrderLabel}.
+          Filter across {products.length} product lines ({totalListedVariants}{" "}
+          listed packs starting from ₹335) by POD jacket option or bag size in
+          inches.
         </p>
       </div>
 
       <div className="mt-5 flex items-start gap-2 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
         <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
         <p>
-          Preview data active: prices show{" "}
-          <span className="font-semibold text-navy-900">
-            {siteConfig.samplePriceLabel}
-          </span>{" "}
-          and images are labelled placeholders.{" "}
+          Prices and pack weights reflect your real listings. Product image
+          slots are ready for real photos under{" "}
+          <code className="font-mono text-navy-900">/public/images/products/</code>
+          .{" "}
           <Link
             href="/#size-chart"
             className="font-semibold text-teal-700 hover:underline"

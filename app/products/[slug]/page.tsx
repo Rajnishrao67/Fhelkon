@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getProductBySlug, products, siteConfig } from "@/data/site";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductVariantTable } from "@/components/ProductVariantTable";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CheckIcon } from "@/components/Icons";
 
@@ -37,7 +38,7 @@ export default async function ProductDetailPage({
 
   const otherProducts = products.filter((item) => item.slug !== product.slug);
 
-  const enquiryMessage = `Hello ${siteConfig.brandName}, I would like to enquire about ${product.name} (${product.podLabel}). Please share pricing and availability for minimum order quantity (${siteConfig.minimumOrderLabel}).`;
+  const enquiryMessage = `Hello ${siteConfig.brandName}, I would like to enquire about ${product.name} (${product.podLabel}). Please share availability and bulk pricing.`;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
@@ -89,6 +90,11 @@ export default async function ProductDetailPage({
             <span className="text-xs font-medium text-slate-500">
               {product.categoryLabel}
             </span>
+            {product.discountLabel && (
+              <span className="rounded bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700">
+                {product.discountLabel}
+              </span>
+            )}
           </div>
 
           <h1 className="mt-3 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
@@ -103,17 +109,22 @@ export default async function ProductDetailPage({
           <dl className="mt-6 grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                Unit Price
+                Price
               </dt>
-              <dd className="mt-1 text-lg font-bold text-navy-900">
+              <dd className="mt-1 text-xl font-bold text-navy-900 tabular-nums">
                 {product.priceLabel}
               </dd>
+              {product.mrpLabel && (
+                <dd className="text-xs text-slate-500 tabular-nums">
+                  {product.mrpLabel}
+                </dd>
+              )}
             </div>
             <div>
               <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                Minimum Order
+                Pack / Minimum Order
               </dt>
-              <dd className="mt-1 text-lg font-bold text-navy-900">
+              <dd className="mt-1 text-sm font-semibold text-navy-900">
                 {product.moqLabel}
               </dd>
             </div>
@@ -174,6 +185,12 @@ export default async function ProductDetailPage({
         </div>
       </div>
 
+      {/* Real pack variants table */}
+      <ProductVariantTable
+        productSlug={product.slug}
+        variants={product.variants}
+      />
+
       {/* Features & Specs */}
       <div className="mt-14 grid grid-cols-1 gap-8 border-t border-slate-200 pt-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
@@ -226,7 +243,7 @@ export default async function ProductDetailPage({
             View all products
           </Link>
         </div>
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {otherProducts.map((item) => (
             <ProductCard key={item.slug} product={item} />
           ))}

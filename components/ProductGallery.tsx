@@ -25,6 +25,7 @@ export function ProductGallery({
           productName={productName}
           viewLabel={activeImage.viewLabel}
           podLabel={podLabel}
+          src={activeImage.src}
           className="aspect-[4/3] w-full border-0 sm:aspect-square lg:aspect-[4/3]"
         />
         <div className="border-t border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600">
@@ -57,6 +58,7 @@ export function ProductGallery({
               >
                 <ProductPlaceholder
                   productName={img.viewLabel}
+                  src={img.src}
                   compact
                   className="aspect-[4/3] w-full border-0"
                 />

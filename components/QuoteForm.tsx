@@ -12,9 +12,10 @@ import { CheckIcon, CopyIcon, InfoIcon } from "@/components/Icons";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 const POD_OPTIONS = [
-  "With POD",
-  "Without POD",
-  "Plain Courier Bag (no POD)",
+  "Printed Poly Bag (With POD)",
+  "Plain Courier Bag (With POD)",
+  "Transparent BOPP Bag (No POD)",
+  "Printed Poly Bag (Without POD)",
   "Not sure yet",
 ] as const;
 
@@ -31,16 +32,18 @@ interface FormState {
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
 function inferPodFromProductSlug(slug: string | null): string {
-  if (slug === "amazon-printed-poly-bag-with-pod") return "With POD";
-  if (slug === "amazon-printed-poly-bag-without-pod") return "Without POD";
-  if (slug === "plain-courier-bag") return "Plain Courier Bag (no POD)";
-  return "With POD";
+  if (slug === "printed-poly-bag-with-pod") return "Printed Poly Bag (With POD)";
+  if (slug === "plain-courier-bag-with-pod") return "Plain Courier Bag (With POD)";
+  if (slug === "transparent-bopp-poly-bag") return "Transparent BOPP Bag (No POD)";
+  if (slug === "printed-poly-bag-without-pod") return "Printed Poly Bag (Without POD)";
+  return "Printed Poly Bag (With POD)";
 }
 
 export function QuoteForm() {
   const searchParams = useSearchParams();
   const initialSizeParam = searchParams.get("size");
   const initialProductParam = searchParams.get("product");
+  const initialPackParam = searchParams.get("pack");
 
   const validSize =
     initialSizeParam && ALL_SIZES.includes(initialSizeParam as BagSize)
@@ -54,7 +57,7 @@ export function QuoteForm() {
     pod: inferPodFromProductSlug(initialProductParam),
     quantity: String(siteConfig.minimumOrderQuantity),
     city: "",
-    notes: "",
+    notes: initialPackParam ? `Interested in pack option: ${initialPackParam}` : "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -83,7 +86,7 @@ export function QuoteForm() {
     }
 
     if (!values.pod.trim()) {
-      nextErrors.pod = "Please select a POD preference.";
+      nextErrors.pod = "Please select a bag / POD preference.";
     }
 
     const parsedQty = Number(values.quantity);
@@ -92,7 +95,7 @@ export function QuoteForm() {
     } else if (!Number.isInteger(parsedQty) || parsedQty <= 0) {
       nextErrors.quantity = "Please enter a valid whole number of pieces.";
     } else if (parsedQty < siteConfig.minimumOrderQuantity) {
-      nextErrors.quantity = `Minimum sample order quantity is ${siteConfig.minimumOrderQuantity} pieces.`;
+      nextErrors.quantity = `Minimum wholesale quote quantity is ${siteConfig.minimumOrderQuantity} pieces.`;
     }
 
     if (!values.city.trim()) {
@@ -156,7 +159,7 @@ export function QuoteForm() {
       name: "",
       phone: "",
       size: "10x12",
-      pod: "With POD",
+      pod: "Printed Poly Bag (With POD)",
       quantity: String(siteConfig.minimumOrderQuantity),
       city: "",
       notes: "",
@@ -285,7 +288,7 @@ export function QuoteForm() {
               htmlFor="quote-pod"
               className="block text-sm font-medium text-navy-900"
             >
-              POD Option <span className="text-red-600">*</span>
+              Bag Type / POD Option <span className="text-red-600">*</span>
             </label>
             <select
               id="quote-pod"
@@ -341,7 +344,8 @@ export function QuoteForm() {
               </p>
             ) : (
               <p id="hint-quantity" className="mt-1.5 text-xs text-slate-500">
-                Minimum order: {siteConfig.minimumOrderLabel}
+                Wholesale quotes start at {siteConfig.minimumOrderQuantity}{" "}
+                pieces (smaller 1 Kg / 50 pcs packs also listed).
               </p>
             )}
           </div>
@@ -388,7 +392,7 @@ export function QuoteForm() {
               rows={3}
               value={form.notes}
               onChange={(e) => handleChange("notes", e.target.value)}
-              placeholder="Mention size breakdown, dispatch urgency, or any packaging questions..."
+              placeholder="Mention pack weight (1 Kg / 2 Kg / 3 Kg / 50 pcs), size breakdown, or dispatch urgency..."
               className={fieldClasses("notes")}
             />
           </div>

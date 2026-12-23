@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { aboutContent, ALL_SIZES, siteConfig } from "@/data/site";
+import {
+  aboutContent,
+  ALL_SIZES,
+  siteConfig,
+  totalListedVariants,
+} from "@/data/site";
 import { ArrowRightIcon, InfoIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
@@ -61,22 +66,24 @@ export default function AboutPage() {
           <dl className="mt-12 grid grid-cols-1 gap-4 rounded-lg border border-navy-900/10 bg-navy-950 p-6 text-white sm:grid-cols-3">
             <div>
               <dt className="text-xs uppercase tracking-wider text-teal-400">
-                Core Sizes
+                Listed Pack Variants
               </dt>
               <dd className="mt-1 text-2xl font-bold tabular-nums">
-                {ALL_SIZES.length}
+                {totalListedVariants}
               </dd>
               <dd className="mt-0.5 text-xs text-slate-300">
-                {ALL_SIZES[0]} to {ALL_SIZES[ALL_SIZES.length - 1]} inches
+                Across {ALL_SIZES.length} catalogue sizes
               </dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wider text-teal-400">
-                Sample Minimum Order
+                Price Range
               </dt>
-              <dd className="mt-1 text-2xl font-bold">500 pcs</dd>
+              <dd className="mt-1 text-2xl font-bold tabular-nums">
+                ₹335 – ₹999
+              </dd>
               <dd className="mt-0.5 text-xs text-slate-300">
-                Placeholder MOQ
+                50 pcs, 1 Kg, 2 Kg &amp; 3 Kg packs
               </dd>
             </div>
             <div>

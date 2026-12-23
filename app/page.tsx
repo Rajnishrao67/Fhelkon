@@ -5,6 +5,7 @@ import {
   howToOrder,
   products,
   siteConfig,
+  totalListedVariants,
   whyFhelkon,
   type FeatureItem,
 } from "@/data/site";
@@ -55,10 +56,9 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Order printed poly bags (with or without POD) and plain courier
-                bags across nine standard inch sizes. Clear specifications,
-                simple wholesale quoting, and sample MOQ of{" "}
-                {siteConfig.minimumOrderLabel}.
+                Lightweight, tamper-proof printed poly bags with POD jackets,
+                waterproof plain courier mailers, and transparent self-adhesive
+                BOPP bags — available in 1 Kg, 2 Kg, 3 Kg, and 50-piece packs.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -80,7 +80,29 @@ export default function HomePage() {
               <dl className="mt-9 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3">
                 <div>
                   <dt className="text-xs font-medium text-slate-500">
-                    Standard Sizes
+                    Listed Packs
+                  </dt>
+                  <dd className="mt-1 text-lg font-bold text-navy-900 tabular-nums">
+                    {totalListedVariants} options
+                  </dd>
+                  <dd className="text-xs text-slate-500">
+                    50 pcs, 1 / 2 / 3 Kg
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-slate-500">
+                    Starting Price
+                  </dt>
+                  <dd className="mt-1 text-lg font-bold text-navy-900 tabular-nums">
+                    ₹335
+                  </dd>
+                  <dd className="text-xs text-slate-500">
+                    M.R.P. ₹899 – ₹2,599
+                  </dd>
+                </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <dt className="text-xs font-medium text-slate-500">
+                    Size Coverage
                   </dt>
                   <dd className="mt-1 text-lg font-bold text-navy-900 tabular-nums">
                     {ALL_SIZES.length} sizes
@@ -88,24 +110,6 @@ export default function HomePage() {
                   <dd className="text-xs text-slate-500">
                     {ALL_SIZES[0]} to {ALL_SIZES[ALL_SIZES.length - 1]} in
                   </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-slate-500">
-                    Minimum Order
-                  </dt>
-                  <dd className="mt-1 text-lg font-bold text-navy-900">
-                    500 pcs
-                  </dd>
-                  <dd className="text-xs text-slate-500">Sample MOQ</dd>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <dt className="text-xs font-medium text-slate-500">
-                    Catalogue Pricing
-                  </dt>
-                  <dd className="mt-1 text-lg font-bold text-navy-900">
-                    ₹0.00
-                  </dd>
-                  <dd className="text-xs text-slate-500">Sample placeholder</dd>
                 </div>
               </dl>
             </div>
@@ -115,18 +119,21 @@ export default function HomePage() {
               <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <ProductPlaceholder
                   productName={products[0].name}
-                  viewLabel="Catalogue Preview"
-                  podLabel="9 Sizes · 6x8 to 16x20 in"
+                  viewLabel="From ₹335"
+                  podLabel="8 Listed Packs · 8×9 to 14×17 in"
+                  src={products[0].images[0]?.src}
                   className="aspect-[4/3] w-full rounded-md border border-slate-200"
                 />
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   <ProductPlaceholder
                     productName={products[1].shortName}
+                    src={products[1].images[0]?.src}
                     compact
                     className="h-20 rounded-md border border-slate-200"
                   />
                   <ProductPlaceholder
                     productName={products[2].shortName}
+                    src={products[2].images[0]?.src}
                     compact
                     className="h-20 rounded-md border border-slate-200"
                   />
@@ -146,12 +153,12 @@ export default function HomePage() {
                 Core Catalogue
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
-                Featured Packaging Poly Bags
+                Fhelkon Packaging Poly Bags
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Three essential bag formats covering everyday marketplace and
-                direct courier dispatch. All prices shown are placeholder sample
-                rates.
+                Browse our {totalListedVariants} listed packs across Printed POD
+                bags, waterproof Plain Courier Mailers, and Transparent BOPP
+                bags — plus wholesale Printed Poly Bags without POD.
               </p>
             </div>
             <Link
@@ -163,7 +170,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {products.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
@@ -185,8 +192,8 @@ export default function HomePage() {
               Poly Bag Size Chart (Inches)
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Standard dimensions listed across all three bag styles. Select any
-              row to open the quote form pre-filled with that size.
+              Standard and actively listed sizes with starting pack prices.
+              Select any row to open the quote form pre-filled with that size.
             </p>
           </div>
 
@@ -277,7 +284,7 @@ export default function HomePage() {
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <span className="text-xs text-slate-400">
-              Minimum order: {siteConfig.minimumOrderLabel}
+              Listed packs from ₹335 · Wholesale quotes from 500 pcs
             </span>
           </div>
         </div>
@@ -294,8 +301,8 @@ export default function HomePage() {
               Frequently Asked Questions
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Quick answers about sizes, POD sleeves, sample pricing, and order
-              enquiries.
+              Quick answers about sizes, pack weights, pricing, POD sleeves, and
+              order enquiries.
             </p>
           </div>
 

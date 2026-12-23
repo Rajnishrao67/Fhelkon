@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { sizeChart } from "@/data/site";
+import { formatInr, sizeChart } from "@/data/site";
 
 interface SizeChartProps {
   compact?: boolean;
@@ -9,7 +9,7 @@ export function SizeChart({ compact = false }: SizeChartProps) {
   return (
     <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[680px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-navy-800">
               <th scope="col" className="px-4 py-3.5 sm:px-5">
@@ -23,6 +23,9 @@ export function SizeChart({ compact = false }: SizeChartProps) {
               </th>
               <th scope="col" className="px-4 py-3.5 sm:px-5">
                 Typical Packing Use
+              </th>
+              <th scope="col" className="px-4 py-3.5 sm:px-5">
+                Listed Pack
               </th>
               {!compact && (
                 <th scope="col" className="px-4 py-3.5 text-right sm:px-5">
@@ -49,6 +52,20 @@ export function SizeChart({ compact = false }: SizeChartProps) {
                 <td className="px-4 py-3.5 text-slate-600 sm:px-5">
                   {row.typicalUse}
                 </td>
+                <td className="whitespace-nowrap px-4 py-3.5 text-xs sm:px-5">
+                  {row.listedPacks && row.startingPrice ? (
+                    <div>
+                      <span className="font-semibold text-teal-700">
+                        From {formatInr(row.startingPrice)}
+                      </span>
+                      <span className="block text-[11px] text-slate-500">
+                        {row.listedPacks}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="text-slate-400">Wholesale quote</span>
+                  )}
+                </td>
                 {!compact && (
                   <td className="whitespace-nowrap px-4 py-3.5 text-right sm:px-5">
                     <Link
@@ -65,8 +82,8 @@ export function SizeChart({ compact = false }: SizeChartProps) {
         </table>
       </div>
       <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-2.5 text-xs text-slate-500 sm:px-5">
-        Width × length shown in inches (sample sizing guide). Centimetre values
-        and suggested uses are approximate references.
+        Width × length shown in inches. Prices reflect currently listed pack
+        rates; additional sizes are available on wholesale quote.
       </div>
     </div>
   );
